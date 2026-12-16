@@ -1,6 +1,7 @@
 # secrets / local config
 .env
 *.env
+.env.*
 !.env.example
 # python
 .venv/
@@ -20,3 +21,5 @@ fixtures/
 .models/
 *.log
 .DS_Store
+.neon
+.env.local
