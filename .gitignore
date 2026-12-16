@@ -1,0 +1,22 @@
+# secrets / local config
+.env
+*.env
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+# assignment material (not ours to republish); extract the ZIP locally into fixtures/
+UBI_SDE_*.pdf
+UBI_SDE_*.zip
+fixtures/
+# models / caches
+.models/
+*.log
+.DS_Store
