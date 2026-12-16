@@ -58,7 +58,7 @@ Fixtures: extract the assignment ZIP into `fixtures/` (gitignored). Samples: `py
 | 21 | Seed: 2+ firms, 2+ workspaces | DONE | scripts/seed_demo.py | used by evaluation |
 | 22 | Automated tests + evaluation report | DONE | backend/tests, scripts/evaluate.py | 43 pytest pass; eval 21/21 |
 | 23 | HLD/ and LLD/ | DONE | HLD/ (2 docs), LLD/ (11 docs) | reviewed against code |
-| 24 | README, .env.example, Docker, compose | DONE (docker build verification in progress) | README, docs/ | |
+| 24 | README, .env.example, Docker, compose | DONE (tested) | README, docs/, Dockerfile | image built (1.74 GB); container as non-root + HF offline: migrated fresh DB, OCR'd PNG, indexed 24-page PDF, answered clause question, served UI |
 | 25 | Deployment (public URL) | BLOCKED (needs user's hosting account) | Dockerfile ROLE=all | |
 | 26 | Public GitHub repo + SHA | BLOCKED (needs user's GitHub auth); local git repo committed on main | | |
 
@@ -70,8 +70,7 @@ Fixtures: extract the assignment ZIP into `fixtures/` (gitignored). Samples: `py
 
 ## Remaining tasks
 
-1. Verify `docker build` + run container against local DB.
-2. User: create GitHub repo + push; deploy per docs/DEPLOYMENT.md (HF Spaces + Neon); seed; run evaluate.py against live URL.
+1. User: create GitHub repo + push; deploy per docs/DEPLOYMENT.md (HF Spaces + Neon); seed; run evaluate.py against live URL.
 
 ## Known limitations (for README)
 

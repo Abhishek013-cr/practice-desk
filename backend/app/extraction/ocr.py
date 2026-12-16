@@ -69,8 +69,14 @@ def _get_engine():
 
 
 def warm_up() -> None:
-    """Load models early (worker start) so the first job does not pay the cost."""
-    _get_engine()
+    """Load (and on first use download) all OCR models: detection, angle classifier and
+    recognition. RapidOCR loads them lazily on the first call that needs them, so we OCR a
+    small synthetic text image. Run at Docker build time and at worker start."""
+    import cv2
+
+    img = np.full((80, 360, 3), 255, dtype=np.uint8)
+    cv2.putText(img, "Invoice 123", (10, 55), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (0, 0, 0), 3)
+    _run(img)
 
 
 def _detect_boxes(img: np.ndarray) -> list[tuple[float, float]]:
