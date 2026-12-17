@@ -13,6 +13,15 @@ Why: a CPU Space has 2 vCPU / 16 GB RAM (enough for OCR and embeddings), a publi
    (the `vector` extension is created by the first migration).
 
 ### 2. App (Hugging Face Space)
+
+**One-command path** (after creating the Space, any SDK, and running `hf auth login` with a *write* token):
+```bash
+# DATABASE_URL from the environment, or from a gitignored env file with a DATABASE_URL= line
+python scripts/deploy_hf_space.py --space <user>/<space> --env-file .env.huggingface
+```
+It sets the `DATABASE_URL` secret and the `CORS_ORIGINS` / `WORKER_THREADS` variables, uploads every git-tracked file in one commit (binaries included; `.env*` and fixtures never leave the machine), removes the default template files, waits for the build and checks `/api/health`.
+
+**Manual path:**
 1. Create a Space: SDK **Docker**, hardware **CPU basic (free)**, visibility **Public**.
 2. In *Settings → Variables and secrets* add:
    * secret `DATABASE_URL` = the Neon string above
