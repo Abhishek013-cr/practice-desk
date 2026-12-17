@@ -59,7 +59,7 @@ Fixtures: extract the assignment ZIP into `fixtures/` (gitignored). Samples: `py
 | 22 | Automated tests + evaluation report | DONE | backend/tests, scripts/evaluate.py | 43 pytest pass; eval 21/21 |
 | 23 | HLD/ and LLD/ | DONE | HLD/ (2 docs), LLD/ (11 docs) | reviewed against code |
 | 24 | README, .env.example, Docker, compose | DONE (tested) | README, docs/, Dockerfile | image built (1.74 GB); container as non-root + HF offline: migrated fresh DB, OCR'd PNG, indexed 24-page PDF, answered clause question, served UI |
-| 25 | Deployment (public URL) | IN PROGRESS: Neon DB done (migrated 0001, seeded: 3 firms, 17 docs ready). HF Space `AbhishekSaklani/practice-desk` exists but holds only the static template; app upload needs `hf auth login` | Dockerfile ROLE=all, scripts/deploy_hf_space.py | |
+| 25 | Deployment (public URL) | DONE (tested) via fallback: PC + Neon + Cloudflare quick tunnel (scripts/serve_public.ps1). HF Space code uploaded but HF refuses to run it (free cpu-basic quota limit=0 on this account; needs PRO) | Dockerfile ROLE=all, scripts/deploy_hf_space.py, scripts/serve_public.ps1 | public URL: health ok, UI + assets 200, bad login 401 |
 | 26 | Public GitHub repo + SHA | DONE: github.com/Abhishek013-cr/practice-desk (push the latest commits before submitting the SHA) | | |
 
 ## Test results (actual)
@@ -70,8 +70,8 @@ Fixtures: extract the assignment ZIP into `fixtures/` (gitignored). Samples: `py
 
 ## Remaining tasks
 
-1. User: `hf auth login` (write token), then `.venv\Scripts\python scripts\deploy_hf_space.py --space AbhishekSaklani/practice-desk` (sets secrets from .env.huggingface, uploads, waits for /api/health).
-2. Run `scripts.evaluate --base-url https://abhisheksaklani-practice-desk.hf.space --out ../EVALUATION_REPORT_LIVE.md` with the demo password used for the Neon seed.
+1. Live demo: `powershell -ExecutionPolicy Bypass -File scripts\serve_public.ps1` (URL in .run\public_url.txt; keep the PC awake). If HF PRO is bought later: restart the Space (code already uploaded, secrets set).
+2. Run `scripts.evaluate --base-url <live URL> --out ../EVALUATION_REPORT_LIVE.md` with the demo password used for the Neon seed.
 3. `git push origin main`; submit the live URL + HEAD SHA.
 
 ## Known limitations (for README)

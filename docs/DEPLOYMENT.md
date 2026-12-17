@@ -53,6 +53,15 @@ Notes:
 * Free Spaces sleep after 48 h without visits and wake on the next request (cold start ~1–2 min). Neon's free compute suspends when idle and resumes in about a second. Data is not lost in either case.
 * Keep the demo password out of the repository; give it to reviewers through the private submission form.
 
+## Fallback used for the live demo: this PC + Cloudflare quick tunnel
+New free Hugging Face accounts can get `Quota exceeded for flavor cpu-basic … limit=0` (no free CPU Spaces). Without another host, the same app runs on a local machine against the Neon database and is exposed through a free Cloudflare quick tunnel (no account):
+```powershell
+winget install Cloudflare.cloudflared            # once
+powershell -ExecutionPolicy Bypass -File scripts\serve_public.ps1         # prints LIVE URL (also in .run\public_url.txt)
+powershell -ExecutionPolicy Bypass -File scripts\serve_public.ps1 -Stop   # stop
+```
+It runs migrations, starts the API (serving `frontend/dist`) and the worker, opens the tunnel and checks `/api/health`. The URL works while the PC is awake and changes on every start. If a new URL answers Cloudflare error 1016 for more than a couple of minutes, run the script again to get a fresh tunnel.
+
 ## Any Docker host (VM, Railway, Render paid, Fly.io…)
 ```bash
 docker compose up --build -d          # db + api (:8000, serves UI) + worker
