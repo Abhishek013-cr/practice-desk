@@ -1,5 +1,7 @@
 # Local full stack: PostgreSQL+pgvector, API (serves the UI on :8000) and a separate worker.
-#   docker compose up --build
+#   docker compose up --build -d
+#   docker compose exec -e DEMO_PASSWORD=<choose one> api python -m scripts.seed_demo   # demo firms, users, documents
+# Host ports can be changed with PD_PORT (default 8000) and PD_DB_PORT (default 5433).
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -8,7 +10,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-practicedesk}
       POSTGRES_DB: practicedesk
     volumes: [pgdata:/var/lib/postgresql/data]
-    ports: ["5433:5432"]
+    ports: ["${PD_DB_PORT:-5433}:5432"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U practicedesk"]
       interval: 5s
@@ -18,9 +20,13 @@ services:
     environment:
       ROLE: api
       DATABASE_URL: postgresql+psycopg://practicedesk:${POSTGRES_PASSWORD:-practicedesk}@db:5432/practicedesk
-      CORS_ORIGINS: http://localhost:8000
-    ports: ["8000:8000"]
+      CORS_ORIGINS: http://localhost:${PD_PORT:-8000}
+    ports: ["${PD_PORT:-8000}:8000"]
+    volumes:                             # demo inputs for scripts.seed_demo (read-only)
+      - ./fixtures:/fixtures:ro          # extract the assignment ZIP here (fixtures/UBI_SDE_Dense_Demo_Fixtures)
+      - ./samples:/samples:ro
     depends_on: { db: { condition: service_healthy } }
+    restart: unless-stopped
   worker:
     build: .
     environment:
@@ -28,6 +34,7 @@ services:
       DATABASE_URL: postgresql+psycopg://practicedesk:${POSTGRES_PASSWORD:-practicedesk}@db:5432/practicedesk
       WORKER_THREADS: "2"
     depends_on: { db: { condition: service_healthy } }
+    restart: unless-stopped
     deploy: { replicas: 1 }
 volumes:
   pgdata:

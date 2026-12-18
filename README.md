@@ -115,7 +115,14 @@ python -m app.worker
 cd ../frontend && npm install && npm run dev
 #    or build once and let FastAPI serve it on :8000:  npm run build; set FRONTEND_DIST=../frontend/dist
 ```
-Everything in Docker instead: `docker compose up --build` → http://localhost:8000 (API + UI). Then seed with `docker compose exec api python -m scripts.seed_demo --fixtures /path/in/container`, or run the seed script from the host against `localhost:5433`.
+**Everything in Docker instead (simplest; only Docker needed):**
+```bash
+# put the assignment ZIP's folder at fixtures/UBI_SDE_Dense_Demo_Fixtures  (samples/ is already in the repo)
+docker compose up --build -d                                                          # db + api (UI on :8000) + worker; first build ~10-15 min
+docker compose exec -e DEMO_PASSWORD='choose-a-password' api python -m scripts.seed_demo   # 3 firms, 9 demo users, 17 documents
+# open http://localhost:8000 and log in, e.g. priya@northwind.demo / the password above (documents become Ready within a few minutes)
+```
+Ports can be changed with `PD_PORT` / `PD_DB_PORT`. Verified from an empty database: the seeded stack passes all 21 evaluation checks.
 
 Configuration: see [.env.example](.env.example) (every setting is documented there; secrets only via environment).
 

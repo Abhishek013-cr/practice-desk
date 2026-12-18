@@ -2,7 +2,7 @@
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import engine_from_config, pool, text
 
 from app import models  # noqa: F401  (registers tables)
 from app.config import settings
@@ -24,6 +24,10 @@ def run_migrations_offline():
 def run_migrations_online():
     connectable = engine_from_config(config.get_section(config.config_ini_section), prefix="sqlalchemy.", poolclass=pool.NullPool)
     with connectable.connect() as connection:
+        # API and worker containers both migrate at start; a session-level advisory lock serialises
+        # them so a fresh database is created once (the second process then finds it at head).
+        connection.execute(text("SELECT pg_advisory_lock(7134901)"))
+        connection.commit()
         context.configure(connection=connection, target_metadata=target_metadata)
         with context.begin_transaction():
             context.run_migrations()
