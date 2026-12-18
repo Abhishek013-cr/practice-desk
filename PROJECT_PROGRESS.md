@@ -68,6 +68,7 @@ Fixtures: extract the assignment ZIP into `fixtures/` (gitignored). Samples: `py
 - 2026-12-18 after the dead-code cleanup (unused ROLES, session_scope, PermanentJobError, as_uuid, unused imports; root `neon init` files removed): 43 passed (8m43s).
 - Live evaluation (`EVALUATION_REPORT_LIVE.md`, 2026-12-18, live tunnel URL): 21/21. Earlier live runs were 20/21 and 12/21 because of chat timeouts under CPU contention and a Wi-Fi drop (DNS to Neon and the QUIC tunnel failed); addressed by capping ONNX threads (worker = half the cores, API = 2), the HTTP/2 tunnel protocol and retrying read-only GETs in the evaluator.
 - Playwright e2e against the live URL: 4/4 (expect timeout raised to 30 s for remote cache-miss answers).
+- 2026-12-18 final check on the submitted code (474c87c + UI label fix), new live URL: live evaluation 21/21, Playwright 4/4 (exact button names; empty chats labelled "Untitled chat"), all five example questions from the brief answered with correct citations.
 - Local evaluation (`EVALUATION_REPORT.md`): 21/21.
 
 ## Remaining tasks

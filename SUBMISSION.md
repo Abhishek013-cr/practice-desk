@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Live demo | https://infant-robot-appear-share.trycloudflare.com |
+| Live demo | https://browser-flux-sitemap-intimate.trycloudflare.com |
 | Source (public) | https://github.com/Abhishek013-cr/practice-desk (commit: latest on `main`) |
 | Demo password | Shared privately through the submission form (same for every demo account) |
 | Live evaluation | [EVALUATION_REPORT_LIVE.md](EVALUATION_REPORT_LIVE.md): **21/21** checks passed against the live URL |

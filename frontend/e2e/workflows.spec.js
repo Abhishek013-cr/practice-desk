@@ -19,10 +19,10 @@ test('assigned accountant sees only assigned clients, asks with citations and ca
 
   await page.locator('.card', { hasText: 'Juniper Transit' }).getByRole('link', { name: 'Ask questions' }).click()
   await expect(page.getByTestId('active-context')).toContainText('Juniper Transit')
-  await page.getByRole('button', { name: 'New chat' }).click()
+  await page.getByRole('button', { name: 'New chat', exact: true }).click()
   const q = 'Who supplied our steel stock, timber and safety shoes?'
   await page.getByLabel('Question').fill(q)
-  await page.getByRole('button', { name: 'Ask' }).click()
+  await page.getByRole('button', { name: 'Ask', exact: true }).click()
   const answer = page.getByTestId('answer').last()
   await expect(answer).toContainText('Northforge Steelworks')
   await expect(answer).toContainText('Cedarline Timber Company')
@@ -36,7 +36,7 @@ test('assigned accountant sees only assigned clients, asks with citations and ca
 
   // repeat question -> cache HIT
   await page.getByLabel('Question').fill(q)
-  await page.getByRole('button', { name: 'Ask' }).click()
+  await page.getByRole('button', { name: 'Ask', exact: true }).click()
   await expect(page.getByTestId('cache-badge').last()).toHaveText('cache HIT')
 })
 

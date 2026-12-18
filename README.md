@@ -19,7 +19,7 @@ A self-serve, multi-tenant SaaS for accounting practices. Firms sign up, create 
 |---|---|
 | Architecture & scale design | [HLD/](HLD/README.md) |
 | Data model, API, access checks, jobs, schemas, sequences | [LLD/](LLD/README.md) |
-| **Live demo** | https://infant-robot-appear-share.trycloudflare.com (demo password shared privately; see [SUBMISSION.md](SUBMISSION.md)) |
+| **Live demo** | https://browser-flux-sitemap-intimate.trycloudflare.com (demo password shared privately; see [SUBMISSION.md](SUBMISSION.md)) |
 | Evaluation (21 repeatable checks, observed results) | [EVALUATION_REPORT.md](EVALUATION_REPORT.md) (local) · [EVALUATION_REPORT_LIVE.md](EVALUATION_REPORT_LIVE.md) (live URL, 21/21) |
 | Reviewer walkthrough | [docs/DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md) |
 | Requirement → implementation → test | [docs/REQUIREMENTS_CHECKLIST.md](docs/REQUIREMENTS_CHECKLIST.md) |
@@ -154,4 +154,4 @@ The password is set by `DEMO_PASSWORD` when seeding and is shared privately. It 
 * **Invoice dates:** purely numeric dates are interpreted day-first (Indian convention).
 
 ## Deployment
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Docker image (API + worker + UI) on Hugging Face Spaces (free, CPU) with a free Neon PostgreSQL (pgvector), or any Docker host with `docker compose`.
+The live demo runs the API, the worker and the UI against a managed Neon PostgreSQL (pgvector), published over HTTPS through a Cloudflare tunnel (`scripts/serve_public.ps1`). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for that setup, the Docker image on Hugging Face Spaces, or any Docker host with `docker compose`.

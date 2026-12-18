@@ -1,7 +1,7 @@
 # HLD 01 — Architecture
 
 ## Deployed prototype (what runs today)
-One container image with two roles (API, worker) plus one PostgreSQL database with the pgvector extension. On single-service free hosting both roles run in one container (`ROLE=all`); with Docker Compose they run as separate services.
+One container image with two roles (API, worker) plus one PostgreSQL database with the pgvector extension. On single-service free hosting both roles run in one container (`ROLE=all`); with Docker Compose they run as separate services. The submitted live demo runs these same two roles against a managed Neon PostgreSQL (pgvector), exposed over HTTPS through a Cloudflare tunnel; see docs/DEPLOYMENT.md.
 
 ```mermaid
 flowchart LR

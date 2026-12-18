@@ -92,7 +92,7 @@ export default function Chat() {
       <aside className="card h-fit space-y-2 p-3">
         <button className="btn-primary w-full justify-center" onClick={() => newChat().catch(setError)}>New chat</button>
         {!sessions ? <Spinner /> : sessions.length === 0 ? <p className="text-xs text-slate-500">No chats yet in this client.</p> : sessions.map((s) => (
-          <button key={s.id} onClick={() => setActive(s.id)} className={`block w-full truncate rounded px-2 py-1 text-left text-sm ${active === s.id ? 'bg-indigo-50 font-semibold text-indigo-700' : 'hover:bg-slate-50'}`}>{s.title}</button>
+          <button key={s.id} onClick={() => setActive(s.id)} className={`block w-full truncate rounded px-2 py-1 text-left text-sm ${active === s.id ? 'bg-indigo-50 font-semibold text-indigo-700' : 'hover:bg-slate-50'}`}>{s.title === 'New chat' ? 'Untitled chat' : s.title}</button>
         ))}
         <p className="pt-2 text-[11px] text-slate-400">Chats are private to you and to this client workspace.</p>
       </aside>
