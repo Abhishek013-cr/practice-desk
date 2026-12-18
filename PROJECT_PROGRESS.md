@@ -65,6 +65,7 @@ Fixtures: extract the assignment ZIP into `fixtures/` (gitignored). Samples: `py
 ## Test results (actual)
 
 - `pytest -q` full suite: 43 passed (2026-12-17, 6m43s). 2026-12-18 after the ONNX_THREADS change: 42 passed + test_e14 failed once while the live stack shared the CPU (suite took 12m51s); test_e14 passed when re-run alone. Intermittent under heavy CPU load (timing), same pattern as the earlier test_search note.
+- 2026-12-18 after the dead-code cleanup (unused ROLES, session_scope, PermanentJobError, as_uuid, unused imports; root `neon init` files removed): 43 passed (8m43s).
 - Live evaluation (`EVALUATION_REPORT_LIVE.md`, 2026-12-18, live tunnel URL): 21/21. Earlier live runs were 20/21 and 12/21 because of chat timeouts under CPU contention and a Wi-Fi drop (DNS to Neon and the QUIC tunnel failed); addressed by capping ONNX threads (worker = half the cores, API = 2), the HTTP/2 tunnel protocol and retrying read-only GETs in the evaluator.
 - Playwright e2e against the live URL: 4/4 (expect timeout raised to 30 s for remote cache-miss answers).
 - Local evaluation (`EVALUATION_REPORT.md`): 21/21.

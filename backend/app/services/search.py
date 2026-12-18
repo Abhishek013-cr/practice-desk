@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import math
 import re
-import uuid
 from dataclasses import asdict, dataclass, field
 
 from sqlalchemy import bindparam, text
@@ -167,6 +166,3 @@ def retrieve(db: Session, firm_id, workspace_id, query: str, document_id=None, k
     out.sort(key=lambda e: (any(i in e.matched for i in idents), e.score), reverse=True)
     return out[:k]
 
-
-def as_uuid(v) -> uuid.UUID | None:
-    return uuid.UUID(str(v)) if v else None

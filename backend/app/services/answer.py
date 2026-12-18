@@ -481,7 +481,7 @@ def answer_clauses(db: Session, firm_id, workspace_id, question: str, document_i
         if PRECEDENCE_RE.search(main):
             parts.append(f"The clause in [{n}] states that it overrides/takes precedence, so [{n}] governs this case and [{k}] is the general rule. Both are shown so the difference is visible.")
         else:
-            parts.append(f"The documents state different periods; check which one applies before relying on either.")
+            parts.append("The documents state different periods; check which one applies before relying on either.")
     # several rows of one table can match equally (e.g. multiple tax lines of one invoice)
     if best.kind == "table_row":
         same = [e for e in evidence[1:] if e.kind == "table_row" and e.document_id == best.document_id

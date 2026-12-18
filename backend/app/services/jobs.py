@@ -25,10 +25,6 @@ from ..config import settings
 from ..models import Document, Job, JobEvent
 
 
-class PermanentJobError(Exception):
-    """Retrying cannot help (unreadable/corrupt file, unsupported content)."""
-
-
 class TransientJobError(Exception):
     """Retry may help (dependency unavailable, timeout, simulated fault)."""
 

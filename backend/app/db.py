@@ -1,7 +1,6 @@
 """Database engine and session helpers."""
 from __future__ import annotations
 
-from contextlib import contextmanager
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
@@ -21,19 +20,5 @@ def get_db():
     db = SessionLocal()
     try:
         yield db
-    finally:
-        db.close()
-
-
-@contextmanager
-def session_scope():
-    """Worker/scripts: commit on success, roll back on error."""
-    db = SessionLocal()
-    try:
-        yield db
-        db.commit()
-    except Exception:
-        db.rollback()
-        raise
     finally:
         db.close()

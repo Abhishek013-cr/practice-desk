@@ -21,7 +21,6 @@ from .models import Document, Firm, FirmMember, User, Workspace, WorkspaceAssign
 from .security import user_for_token
 
 MANAGER_ROLES = {"owner", "admin"}
-ROLES = {"owner", "admin", "accountant", "client"}
 
 
 def _bearer(authorization: str | None) -> str:

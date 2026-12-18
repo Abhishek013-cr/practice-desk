@@ -167,7 +167,7 @@ def _native_segments(page, W, H) -> list[dict]:
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
-            cos, sin = line.get("dir", (1, 0))
+            _cos, sin = line.get("dir", (1, 0))
             rotated_text = abs(sin) > 0.035
             current: list[dict] = []
 

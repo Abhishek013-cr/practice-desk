@@ -1,7 +1,6 @@
 """Background processing, deduplication, retries and recovery. Evaluation checks E9-E15."""
 from __future__ import annotations
 
-from datetime import timedelta
 
 import pytest
 from sqlalchemy import func, select, text
