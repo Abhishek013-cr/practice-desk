@@ -59,7 +59,7 @@ Tests: `backend/tests/*` (pytest, 43), `scripts/evaluate.py` (E1–E21, see EVAL
 | Bound OCR so one firm can't starve others | Done + tested (per-firm cap, fair ordering) | jobs.py, test_fair_scheduling… |
 | Slow/unavailable OCR or model dependency | Done (implemented + documented) | HLD/02, LLD/11 |
 | Storage, indexing, cost trade-offs | Done | HLD/01, HLD/02 |
-| Deploy a working prototype | Done + tested | Live at the URL in SUBMISSION.md: API + worker + UI against Neon PostgreSQL (pgvector), public via Cloudflare tunnel (`scripts/serve_public.ps1`); Docker image + one-command HF Space deploy (`scripts/deploy_hf_space.py`) also provided | EVALUATION_REPORT_LIVE.md (21/21 against the live URL), Playwright 4/4 against the live URL |
+| Deploy a working prototype | Done + tested | Live at the URL in SUBMISSION.md: API + worker + UI against Neon PostgreSQL (pgvector), public via Cloudflare tunnel (`scripts/serve_public.ps1`); `docker compose` path verified from an empty database (21/21) | EVALUATION_REPORT_LIVE.md (21/21 against the live URL), Playwright 4/4 against the live URL |
 
 ## 3. Search and evidence
 | Requirement | Status | Where | Evidence |

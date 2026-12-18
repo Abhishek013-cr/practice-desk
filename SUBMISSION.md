@@ -32,4 +32,4 @@
 4. Log in as `arjun@northwind.demo` and ask the same steel question in Meridian (different answer); log in as `unassigned@northwind.demo` or `owner@harbor.demo` and paste a Juniper link → denied.
 
 ## Hosting
-The live demo runs the same code as the Docker image (API + background worker + React UI) against a managed **Neon PostgreSQL** (pgvector), published through a Cloudflare tunnel (`scripts/serve_public.ps1`). The Docker image and a one-command Hugging Face Space deploy (`scripts/deploy_hf_space.py`) are included; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The live demo runs the same code as the Docker image (API + background worker + React UI) against a managed **Neon PostgreSQL** (pgvector), published through a Cloudflare tunnel (`scripts/serve_public.ps1`). To run it yourself, `docker compose up` plus one seed command is enough; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and the README.

@@ -25,3 +25,5 @@ fixtures/
 .env.local
 # local demo runtime (scripts/serve_public.ps1)
 .run/
+# internal work log (kept locally, not published)
+PROJECT_PROGRESS.md

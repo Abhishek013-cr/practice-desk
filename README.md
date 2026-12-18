@@ -1,13 +1,3 @@
----
-title: Practice Desk
-emoji: 📒
-colorFrom: indigo
-colorTo: blue
-sdk: docker
-app_port: 8000
-pinned: false
----
-
 # Practice Desk — Document Intelligence for Accountants
 
 A self-serve, multi-tenant SaaS for accounting practices. Firms sign up, create client workspaces and assign accountants or client users. They upload invoices, scans, registers and agreements, inspect what was extracted (with page-level source anchors), and ask plain-language questions that are answered **only** from the evidence, with clickable citations to the original page.

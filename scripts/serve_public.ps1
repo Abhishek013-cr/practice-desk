@@ -4,7 +4,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\serve_public.ps1          # start (prints the URL)
 #   powershell -ExecutionPolicy Bypass -File scripts\serve_public.ps1 -Stop    # stop everything it started
 #
-# DATABASE_URL comes from the gitignored .env.huggingface (a postgresql+psycopg:// URL).
+# DATABASE_URL comes from a gitignored env file at the repo root: .env.live (or the older name .env.huggingface).
 # The URL stays valid while this PC is awake and the processes run; a restart gives a new URL.
 param([switch]$Stop, [int]$Port = 8000)
 $ErrorActionPreference = "Stop"
@@ -19,8 +19,10 @@ if (Test-Path $pidFile) {
 }
 if ($Stop) { "stopped"; exit 0 }
 
-$line = Get-Content (Join-Path $root ".env.huggingface") | Where-Object { $_ -like "DATABASE_URL=*" } | Select-Object -First 1
-if (-not $line) { throw "DATABASE_URL= line not found in .env.huggingface" }
+$envFile = @(".env.live", ".env.huggingface") | ForEach-Object { Join-Path $root $_ } | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $envFile) { throw "create .env.live with one line: DATABASE_URL=postgresql+psycopg://..." }
+$line = Get-Content $envFile | Where-Object { $_ -like "DATABASE_URL=*" } | Select-Object -First 1
+if (-not $line) { throw "DATABASE_URL= line not found in $envFile" }
 $env:DATABASE_URL = $line.Substring("DATABASE_URL=".Length).Trim('"')
 $env:FRONTEND_DIST = Join-Path $root "frontend\dist"
 $env:WORKER_THREADS = "1"
