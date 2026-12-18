@@ -19,7 +19,8 @@ A self-serve, multi-tenant SaaS for accounting practices. Firms sign up, create 
 |---|---|
 | Architecture & scale design | [HLD/](HLD/README.md) |
 | Data model, API, access checks, jobs, schemas, sequences | [LLD/](LLD/README.md) |
-| Evaluation (21 repeatable checks, observed results) | [EVALUATION_REPORT.md](EVALUATION_REPORT.md) |
+| **Live demo** | https://infant-robot-appear-share.trycloudflare.com (demo password shared privately; see [SUBMISSION.md](SUBMISSION.md)) |
+| Evaluation (21 repeatable checks, observed results) | [EVALUATION_REPORT.md](EVALUATION_REPORT.md) (local) · [EVALUATION_REPORT_LIVE.md](EVALUATION_REPORT_LIVE.md) (live URL, 21/21) |
 | Reviewer walkthrough | [docs/DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md) |
 | Requirement → implementation → test | [docs/REQUIREMENTS_CHECKLIST.md](docs/REQUIREMENTS_CHECKLIST.md) |
 | Deployment | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |

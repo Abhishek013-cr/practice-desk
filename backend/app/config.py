@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     ocr_review_confidence: float = 0.80  # below this an OCR line is flagged for review
     ocr_reject_confidence: float = 0.50  # below this the OCR guess is not shown as text
     ocr_concurrency: int = 1  # concurrent OCR calls per worker process
+    onnx_threads: int = 0  # CPU threads per ONNX model (OCR, embeddings); 0 = library default (all cores).
+    # Set it on the worker when API and worker share one machine so OCR cannot starve query latency.
 
     # --- worker / jobs
     worker_threads: int = 2

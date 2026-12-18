@@ -29,7 +29,17 @@ class Api:
         self.firms = r.json()["firms"]
 
     def get(self, url, **kw):
-        return self.c.get(url, headers=self.h, **kw)
+        # Read-only requests are retried on transport errors / gateway codes (tunnel or proxy blips).
+        # Writes (uploads, questions) are never retried, so a slow answer still fails its check.
+        for attempt in range(3):
+            try:
+                r = self.c.get(url, headers=self.h, **kw)
+                if r.status_code not in (502, 503, 504, 530) or attempt == 2:
+                    return r
+            except httpx.TransportError:
+                if attempt == 2:
+                    raise
+            time.sleep(3 * (attempt + 1))
 
     def post(self, url, **kw):
         return self.c.post(url, headers=self.h, **kw)

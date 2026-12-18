@@ -40,13 +40,16 @@ Push-Location $backend
 & $py -m alembic upgrade head
 Pop-Location
 
+# API and worker share this PC: cap ONNX threads so OCR in the worker cannot starve chat latency.
+$env:ONNX_THREADS = "2"
 $api = Start-Process $py -ArgumentList "-m uvicorn app.main:app --host 127.0.0.1 --port $Port --proxy-headers" `
     -WorkingDirectory $backend -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput "$run\api.log" -RedirectStandardError "$run\api.err.log"
+$env:ONNX_THREADS = [string][Math]::Max(1, [int]([Environment]::ProcessorCount / 2))
 $worker = Start-Process $py -ArgumentList "-m app.worker" -WorkingDirectory $backend -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput "$run\worker.log" -RedirectStandardError "$run\worker.err.log"
 Remove-Item "$run\tunnel.log" -ErrorAction SilentlyContinue
-$tunnel = Start-Process $cf -ArgumentList "tunnel --no-autoupdate --url http://127.0.0.1:$Port --logfile `"$run\tunnel.log`"" `
+$tunnel = Start-Process $cf -ArgumentList "tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:$Port --logfile `"$run\tunnel.log`"" `
     -WindowStyle Hidden -PassThru -RedirectStandardError "$run\tunnel.err.log"
 @($api.Id, $worker.Id, $tunnel.Id) | Set-Content $pidFile
 

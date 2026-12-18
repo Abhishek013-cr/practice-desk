@@ -61,6 +61,8 @@ def _get_engine():
                         "Rec.ocr_version": OCRVersion.PPOCRV5,
                         "Rec.model_type": ModelType.MOBILE,
                         "Rec.lang_type": LangRec.EN,
+                        **({"EngineConfig.onnxruntime.intra_op_num_threads": settings.onnx_threads,
+                            "EngineConfig.onnxruntime.inter_op_num_threads": 1} if settings.onnx_threads > 0 else {}),
                     }
                 )
             except Exception as exc:  # pragma: no cover - depends on environment

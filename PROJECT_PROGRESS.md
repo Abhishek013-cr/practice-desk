@@ -59,20 +59,19 @@ Fixtures: extract the assignment ZIP into `fixtures/` (gitignored). Samples: `py
 | 22 | Automated tests + evaluation report | DONE | backend/tests, scripts/evaluate.py | 43 pytest pass; eval 21/21 |
 | 23 | HLD/ and LLD/ | DONE | HLD/ (2 docs), LLD/ (11 docs) | reviewed against code |
 | 24 | README, .env.example, Docker, compose | DONE (tested) | README, docs/, Dockerfile | image built (1.74 GB); container as non-root + HF offline: migrated fresh DB, OCR'd PNG, indexed 24-page PDF, answered clause question, served UI |
-| 25 | Deployment (public URL) | DONE (tested) via fallback: PC + Neon + Cloudflare quick tunnel (scripts/serve_public.ps1). HF Space code uploaded but HF refuses to run it (free cpu-basic quota limit=0 on this account; needs PRO) | Dockerfile ROLE=all, scripts/deploy_hf_space.py, scripts/serve_public.ps1 | public URL: health ok, UI + assets 200, bad login 401 |
-| 26 | Public GitHub repo + SHA | DONE: github.com/Abhishek013-cr/practice-desk (push the latest commits before submitting the SHA) | | |
+| 25 | Deployment (public URL) | DONE (tested: live eval 21/21, e2e 4/4) via fallback: PC + Neon + Cloudflare quick tunnel (scripts/serve_public.ps1). HF Space code uploaded but HF refuses to run it (free cpu-basic quota limit=0 on this account; needs PRO) | Dockerfile ROLE=all, scripts/deploy_hf_space.py, scripts/serve_public.ps1 | public URL: health ok, UI + assets 200, bad login 401 |
+| 26 | Public GitHub repo + SHA | DONE: github.com/Abhishek013-cr/practice-desk | | |
 
 ## Test results (actual)
 
-- `pytest -q` full suite: 43 passed in two consecutive full runs (~4-5 min). One earlier full run (right after the evaluation script) showed 5 failures in test_search; not reproduced in 2 full reruns, 1 isolated run, and 3 consecutive runs of test_processing+test_search (22/22 each). Cause unknown; recorded as a possible intermittent issue.
-- Playwright e2e (frontend/e2e): 4/4 passed against the local stack.
-- `scripts/evaluate.py` against local stack: first run 19/21 (E10 identifier ranking, E20 framing word "mentions"); both fixed; second run 21/21. Report: EVALUATION_REPORT.md.
+- `pytest -q` full suite: 43 passed (2026-12-17, 6m43s). 2026-12-18 after the ONNX_THREADS change: 42 passed + test_e14 failed once while the live stack shared the CPU (suite took 12m51s); test_e14 passed when re-run alone. Intermittent under heavy CPU load (timing), same pattern as the earlier test_search note.
+- Live evaluation (`EVALUATION_REPORT_LIVE.md`, 2026-12-18, live tunnel URL): 21/21. Earlier live runs were 20/21 and 12/21 because of chat timeouts under CPU contention and a Wi-Fi drop (DNS to Neon and the QUIC tunnel failed); addressed by capping ONNX threads (worker = half the cores, API = 2), the HTTP/2 tunnel protocol and retrying read-only GETs in the evaluator.
+- Playwright e2e against the live URL: 4/4 (expect timeout raised to 30 s for remote cache-miss answers).
+- Local evaluation (`EVALUATION_REPORT.md`): 21/21.
 
 ## Remaining tasks
 
-1. Live demo: `powershell -ExecutionPolicy Bypass -File scripts\serve_public.ps1` (URL in .run\public_url.txt; keep the PC awake). If HF PRO is bought later: restart the Space (code already uploaded, secrets set).
-2. Run `scripts.evaluate --base-url <live URL> --out ../EVALUATION_REPORT_LIVE.md` with the demo password used for the Neon seed.
-3. `git push origin main`; submit the live URL + HEAD SHA.
+None in code. Operational: keep the PC awake while reviewers use the live URL; after a restart run `scripts\serve_public.ps1` (new URL in `.run\public_url.txt`) and update SUBMISSION.md + README. Demo accounts' password was reset on 2026-12-18 (shared privately, never in the repo).
 
 ## Known limitations (for README)
 

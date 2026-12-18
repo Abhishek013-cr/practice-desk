@@ -26,7 +26,7 @@ def _load():
             try:
                 from fastembed import TextEmbedding
 
-                _model = TextEmbedding(settings.embedding_model)
+                _model = TextEmbedding(settings.embedding_model, threads=settings.onnx_threads or None)
             except Exception as exc:  # pragma: no cover - environment dependent
                 _failed = True
                 log.warning("embedding model unavailable, using keyword-only search: %s", exc)
