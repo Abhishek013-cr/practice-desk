@@ -53,6 +53,17 @@ Notes:
 * Free Spaces sleep after 48 h without visits and wake on the next request (cold start ~1–2 min). Neon's free compute suspends when idle and resumes in about a second. Data is not lost in either case.
 * Keep the demo password out of the repository; give it to reviewers through the private submission form.
 
+## Permanent free host: one VM (Oracle Cloud Always Free) + Caddy HTTPS
+`deploy/oracle/` runs the image as two services (API, worker) against Neon, behind Caddy, which gets a Let's Encrypt certificate automatically. `https://<ip-with-dashes>.sslip.io` needs no domain purchase. Every service has `restart: always`, so the demo survives crashes and VM reboots.
+1. Create an Ampere A1 VM (2 OCPU / 12 GB, Ubuntu 24.04, public IPv4) and allow TCP 80 and 443 in the subnet's security list.
+2. Copy the database URL to the VM, then run the setup script (installs Docker, opens the VM firewall, clones, builds, starts, waits for `/api/health`):
+   ```bash
+   ssh ubuntu@<ip> 'mkdir -p ~/practice-desk/deploy/oracle'
+   scp deploy/oracle/.env ubuntu@<ip>:practice-desk/deploy/oracle/.env    # one line: DATABASE_URL=postgresql+psycopg://...
+   ssh ubuntu@<ip> 'curl -fsSL https://raw.githubusercontent.com/Abhishek013-cr/practice-desk/main/deploy/oracle/setup.sh | bash'
+   ```
+   Re-running the script pulls the latest commit and redeploys.
+
 ## Fallback used for the live demo: this PC + Cloudflare quick tunnel
 New free Hugging Face accounts can get `Quota exceeded for flavor cpu-basic … limit=0` (no free CPU Spaces). Without another host, the same app runs on a local machine against the Neon database and is exposed through a free Cloudflare quick tunnel (no account):
 ```powershell

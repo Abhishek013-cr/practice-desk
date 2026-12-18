@@ -1,0 +1,40 @@
+# Permanent live demo on one VM (e.g. Oracle Cloud Always Free, Ampere A1, Ubuntu):
+# API + worker from the repository image, against the managed Neon PostgreSQL given in .env,
+# behind Caddy, which obtains and renews a Let's Encrypt certificate for $DOMAIN automatically.
+#   DOMAIN=<ip-with-dashes>.sslip.io docker compose up -d --build      (deploy/oracle/setup.sh does this)
+# Every service restarts automatically after a crash or a VM reboot.
+services:
+  api:
+    build: ../..
+    image: practicedesk:latest
+    env_file: .env                       # DATABASE_URL=postgresql+psycopg://... (never committed)
+    environment:
+      ROLE: api
+      CORS_ORIGINS: https://${DOMAIN}
+      FORWARDED_ALLOW_IPS: "*"           # trust X-Forwarded-* from Caddy on the private network
+      ONNX_THREADS: "2"
+    expose: ["8000"]
+    restart: always
+  worker:
+    image: practicedesk:latest
+    depends_on: [api]                    # the api service builds the shared image
+    env_file: .env
+    environment:
+      ROLE: worker
+      WORKER_THREADS: "1"
+      ONNX_THREADS: "2"
+    restart: always
+  caddy:
+    image: caddy:2
+    depends_on: [api]
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: always
+volumes:
+  caddy_data:
+  caddy_config:
